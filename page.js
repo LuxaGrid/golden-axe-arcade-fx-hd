@@ -6,7 +6,7 @@ const getFile = async function (url, name) {
   const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); if (c) c.put(url, r.clone()).catch(() => {}); return r;
 };
 const Web = {
-  version: '9c0549efe5', budget: +ask.get('mb') || (phone ? 300 : 700), left: 0, frames: 0, queue: [], busy: 0, ready: [], stats: {fetched: 0, longest: 0},
+  version: '6cc833f19b', budget: +ask.get('mb') || (phone ? 220 : 600), left: 0, frames: 0, queue: [], busy: 0, ready: [], stats: {fetched: 0, longest: 0},
   size() { const k = Math.min(devicePixelRatio || 1, phone ? 2 : 3); return [Math.round(innerWidth * k), Math.round(innerHeight * k)]; },
   // Files are kept by the browser after the first time, so later visits start faster and use no data.
   get(url) { return getFile(url, 'arcadefx-' + this.version); },
