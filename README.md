@@ -4,7 +4,7 @@
 
 **A passion project. A tribute to the golden age of arcades.**
 
-**[Download](../../releases/latest)** | **[How to set up and play](#how-to-set-up-and-play)** | **[Game controller](#game-controller)**
+**[Download](../../releases/latest)** | **[Play in your browser (beta)](https://luxagrid.github.io/golden-axe-arcade-fx-hd/)** | **[How to set up and play](#how-to-set-up-and-play)** | **[Game controller](#game-controller)**
 
 Being a child of the 80s is something I'll always cherish. I have so many great memories of spending hours playing my favorite arcade games. The friends, the quarters, the sounds, the smells and the excitement of walking into an arcade all bring back some of the best memories of growing up.
 
@@ -119,6 +119,19 @@ F2 turns HD on and off, F6 switches between 4:3 and widescreen, F4 switches betw
 3. Open **Arcade FX** and tap **Choose goldnaxe.zip**. You only do this once.
 
 Tap the coin button, then Start, and play with the buttons on the screen or a controller. A phone with 8 GB of memory or more is recommended. If the sound is late, use the phone's own speaker or wired headphones, because Bluetooth adds a delay.
+
+### iPhone, iPad and any browser (beta)
+**[Open the web version](https://luxagrid.github.io/golden-axe-arcade-fx-hd/)**
+
+1. Open the link and tap **Choose goldnaxe.zip**. You only do this once. The file stays on your device and is never uploaded.
+2. Tap **Play** and hold the phone sideways.
+3. To play full screen on an iPhone or iPad, tap **Share**, then **Add to Home Screen**, and open it from there. It may ask for the file once more.
+
+It needs iOS 16.4 or newer, or a current Chrome, Edge or Safari. The first visit downloads up to 80 MB while you play, so use Wi-Fi.
+
+This version is new. It works in tests on a computer, including Safari's engine, but it **has not been tried on a real iPhone yet**. Some art can take a moment to appear the first time. If something is wrong, please [open an issue](../../issues) with your phone model and what happened.
+
+![The web version on a phone-sized screen](docs/web.jpg)
 
 ![The town](docs/stage3.jpg)
 ![The last stages](docs/stage4.jpg)

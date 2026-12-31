@@ -7,3 +7,5 @@ FinalBurn Neo runs the original arcade game. It is included unchanged, as the li
 raylib draws the picture and plays the sound.
   Source code: https://github.com/raysan5/raylib     License: RAYLIB-LICENSE.txt
 stb_image by Sean Barrett (public domain) unpacks pictures.
+The web version has FinalBurn Neo built from the same unchanged source, with only Golden Axe's arcade board in it.
+  It is built with Emscripten (MIT license): https://github.com/emscripten-core/emscripten
