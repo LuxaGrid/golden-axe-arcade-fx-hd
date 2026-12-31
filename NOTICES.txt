@@ -1,0 +1,11 @@
+Golden Axe: Arcade FX is a free, non-commercial fan project by Luxa Grid.
+It is not made, approved or supported by Sega. Golden Axe and its characters belong to Sega.
+No game ROM is included. This project may not be sold, and it does not take donations.
+
+FinalBurn Neo runs the original arcade game. It is included unchanged, as the libretro core.
+  Source code: https://github.com/libretro/FBNeo     License: FBNEO-LICENSE.txt
+raylib draws the picture and plays the sound.
+  Source code: https://github.com/raysan5/raylib     License: RAYLIB-LICENSE.txt
+stb_image by Sean Barrett (public domain) unpacks pictures.
+The web version has FinalBurn Neo built from the same unchanged source, with only Golden Axe's arcade board in it.
+  It is built with Emscripten (MIT license): https://github.com/emscripten-core/emscripten

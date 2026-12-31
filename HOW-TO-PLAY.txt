@@ -1,0 +1,25 @@
+GOLDEN AXE: ARCADE FX
+Remastered by Luxa Grid
+
+You need your own copy of the arcade game: goldnaxe.zip (set 6, US).
+It is not included. Please do not ask us for it.
+
+WINDOWS
+1. Unzip the whole download into a folder of its own.
+2. Open GoldenAxeHD.exe.
+3. Drop goldnaxe.zip onto the window. You only do this once.
+   (Or put it in the "roms" folder yourself.)
+
+KEYS
+Insert coin: 5          Start: Enter          Move: arrows
+Attack: Z               Jump: X               Magic: C
+F2 HD on/off    F4 clean/original sound    F5 save    F9 load
+P pause         F11 full screen            F1 help
+Controllers work too.
+
+The program is not signed, so Windows may show a blue warning the first time.
+The game needs about 4 GB of free memory.
+
+This is a free fan project. It is not made, approved or supported by Sega.
+Golden Axe and its characters belong to Sega.
+See NOTICES.txt for the software it is built on.

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Golden Axe: Arcade FX</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Arcade FX">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0e0a0a;color:#f4efe6;font:18px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%!important;height:100%!important;touch-action:none;outline:0;display:none}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;overflow:auto}
+#start img{width:min(230px,38vh)}h1{margin:0;color:#ebbe5a;font-size:26px;line-height:1.2}p{margin:0;max-width:34em}#note{color:#f0987a;min-height:1.5em}
+h1 span{font-size:14px;color:#0e0a0a;background:#ebbe5a;border-radius:6px;padding:2px 8px;vertical-align:middle;white-space:nowrap}.small{font-size:14px;color:#b9afa2}a{color:#ebbe5a}@media(pointer:coarse){#keys{display:none}}@media(max-height:480px){#start{justify-content:flex-start;gap:8px;padding:12px 24px}#start img{width:96px}}
+button{font:inherit;font-weight:700;color:#fff;background:#96241c;border:2px solid #ebbe5a;border-radius:12px;padding:12px 28px;min-height:48px}button:focus-visible{outline:3px solid #fff}button:disabled{opacity:.5}
+#turn{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#0e0a0a;padding:24px;text-align:center}
+@media(orientation:portrait) and (pointer:coarse){body.playing #turn{display:flex}}
+</style></head><body>
+<canvas id="canvas" tabindex="0" oncontextmenu="return false"></canvas>
+<div id="start"><img src="icon.png" alt=""><h1>Golden Axe: Arcade FX <span>web beta</span></h1>
+<p id="say">This needs your own copy of the arcade game, goldnaxe.zip. It is not included, and it stays on this device.</p>
+<button id="go" disabled>Loading…</button><input id="file" type="file" hidden><p id="note" role="status"></p>
+<p class="small" id="keys">Keyboard: 5 coin, Enter start, arrows move, Z attack, X jump, C magic, Esc menu. Controllers work too.</p>
+<p class="small">Beta: not yet tested on a real iPhone. <a href="https://github.com/LuxaGrid/golden-axe-arcade-fx-hd/issues">Tell us how it runs</a>. The first visit downloads up to 80 MB while you play, so use Wi-Fi.</p>
+<p class="small">A free fan project, not made or approved by Sega. <a href="NOTICES.txt">Notices</a> · <a href="FBNEO-LICENSE.txt">FinalBurn Neo license</a> · <a href="https://github.com/LuxaGrid/golden-axe-arcade-fx-hd">About</a></p></div>
+<div id="turn">Turn your phone sideways to play.</div>
+<script src="page.js"></script><script async src="game.js"></script></body></html>
