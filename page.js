@@ -6,7 +6,7 @@ const getFile = async function (url, name) {
   const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); if (c) c.put(url, r.clone()).catch(() => {}); return r;
 };
 const Web = {
-  version: 'd5d6adc9a5', budget: +ask.get('mb') || (phone ? 300 : 700), left: 0, frames: 0, queue: [], busy: 0, ready: [], stats: {fetched: 0, longest: 0},
+  version: '4f71e01195', budget: +ask.get('mb') || (phone ? 300 : 700), left: 0, frames: 0, queue: [], busy: 0, ready: [], stats: {fetched: 0, longest: 0},
   size() { const k = Math.min(devicePixelRatio || 1, phone ? 2 : 3); return [Math.round(innerWidth * k), Math.round(innerHeight * k)]; },
   // Files are kept by the browser after the first time, so later visits start faster and use no data.
   get(url) { return getFile(url, 'arcadefx-' + this.version); },
@@ -91,13 +91,18 @@ const Web = {
 };
 document.addEventListener('visibilitychange', () => { Web.left = 1; Web.save(); if (Web.ctx) document.hidden ? Web.ctx.suspend() : Web.ctx.resume(); });
 for (const e of ['touchend', 'pointerup', 'keydown']) addEventListener(e, () => { if (Web.ctx && Web.ctx.state !== 'running') Web.ctx.resume(); });
-let seenTouch = 0;                                               // a very quick tap: its end waits until the game has seen its start
-$('canvas').addEventListener('touchstart', () => { seenTouch = Web.frames; }, {capture: true, passive: true});
+let seenTouch = 0, touchNo = 0;                                  // a very quick tap: its end waits until the game has seen its start
+$('canvas').addEventListener('touchstart', () => { seenTouch = Web.frames; touchNo++; }, {capture: true, passive: true});
 $('canvas').addEventListener('touchend', e => {
-  if (e.late || Web.frames >= seenTouch + 2) return;
+  if (e.late || Web.frames >= seenTouch + 3) return;
   e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault();
-  const o = {touches: [...e.touches], targetTouches: [...e.targetTouches], changedTouches: [...e.changedTouches], late: true};
-  setTimeout(() => { const l = new Event('touchend', {bubbles: true, cancelable: true}); for (const k in o) Object.defineProperty(l, k, {value: o[k]}); $('canvas').dispatchEvent(l); }, 45);
+  const o = {touches: [...e.touches], targetTouches: [...e.targetTouches], changedTouches: [...e.changedTouches], late: true}, no = touchNo, began = performance.now();
+  const end = () => {
+    if (no !== touchNo) return;                                  // a newer touch already told the game which fingers are down
+    if (Web.frames < seenTouch + 3 && performance.now() - began < 1500) return setTimeout(end, 8);
+    const l = new Event('touchend', {bubbles: true, cancelable: true}); for (const k in o) Object.defineProperty(l, k, {value: o[k]}); $('canvas').dispatchEvent(l);
+  };
+  setTimeout(end, 8);
 }, {capture: true, passive: false});
 if (window.caches) caches.keys().then(k => k.forEach(n => { if (n.startsWith('arcadefx-') && n !== 'arcadefx-' + Web.version) caches.delete(n); })).catch(() => {});
 let rom = null;
